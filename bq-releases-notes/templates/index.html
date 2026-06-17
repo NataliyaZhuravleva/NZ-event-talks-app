@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BigQuery Release Notes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header>
+    <h1>BigQuery Release Notes</h1>
+    <button id="refreshBtn" class="btn">Refresh</button>
+    <div id="spinner" class="spinner hidden"></div>
+  </header>
+  <main id="notesContainer">
+    {% for note in notes %}
+    <section class="note">
+      <h2>{{ note.title }}</h2>
+      <p class="date">{{ note.updated }}</p>
+      <div class="content">
+        {{ note.content|safe }}
+      </div>
+      <button class="tweetBtn btn" data-text="{{ note.title }} - {{ note.content|striptags|truncate(200) }}">Tweet</button>
+    </section>
+    {% endfor %}
+  </main>
+
+  <div id="tweetModal" class="modal hidden">
+    <div class="modal-content">
+      <span id="closeModal" class="close">&times;</span>
+      <h3>Tweet this update</h3>
+      <textarea id="tweetText" rows="4" maxlength="280"></textarea>
+      <button id="sendTweet" class="btn">Send Tweet</button>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
